@@ -7,10 +7,22 @@ A service that monitors equipment in a factory. Edge collectors on the shop floo
 - Notifies maintenance staff (SMS / email / Teams) through the plant notification gateway when a machine goes into ALARM or recovers from ALARM
 
 ```text
-Equipment / Edge collector ──► Equipment Monitor (FastAPI) ──► PostgreSQL
-                                        │
-                                        └──► Notification Gateway ──► Maintenance staff
-Control room dashboard ────────────────►┘ (GET /equipment)
+```text
+                    Equipment Simulator
+                   /                   \
+          status events          dashboard requests
+                |                        |
+                v                        v
+        +--------------------------------------+
+        |        Equipment Monitor API         |
+        +--------------------------------------+
+                |                        |
+                v                        v
+       +----------------+      +----------------------+
+       |   PostgreSQL   |      | Notification Gateway |
+       | status/history |      |       (mock)         |
+       +----------------+      +----------------------+
+```
 ```
 
 ## Reported problems
