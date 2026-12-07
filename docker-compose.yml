@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: monitor
+      POSTGRES_PASSWORD: monitor
+      POSTGRES_DB: monitor
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./db/schema.sql:/db/schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U monitor -d monitor"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  gateway:
+    build: ./gateway
+    environment:
+      GATEWAY_DELAY_SECONDS: "2"
+    ports:
+      - "8081:8081"
+
+  app:
+    build: ./app
+    environment:
+      DATABASE_URL: postgresql+psycopg://monitor:monitor@db:5432/monitor
+      TEST_DATABASE_URL: postgresql+psycopg://monitor:monitor@db:5432/monitor_test
+      GATEWAY_URL: http://gateway:8081
+      GATEWAY_TIMEOUT_SECONDS: "3"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      gateway:
+        condition: service_started
+
+  simulator:
+    build: ./simulator
+    profiles: ["tools"]
+    environment:
+      MONITOR_URL: http://app:8000
+      GATEWAY_URL: http://gateway:8081
+    depends_on:
+      - app

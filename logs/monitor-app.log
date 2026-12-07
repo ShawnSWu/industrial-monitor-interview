@@ -1,0 +1,46 @@
+INFO:     Will watch for changes in these directories: ['/app/src']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-07 14:28:48.484 INFO  [AnyIO worker thread] monitor.service - Event received: CONV-01 -> IDLE (Waiting for material)
+2026-12-07 14:28:48.508 INFO  [AnyIO worker thread] monitor.service - Status updated: CONV-01 RUNNING -> IDLE
+2026-12-07 14:28:48.512 INFO  [AnyIO worker thread] monitor.service - Event processed: CONV-01
+INFO:     172.21.0.5:59428 - "POST /equipment/CONV-01/events HTTP/1.1" 200 OK
+2026-12-07 14:28:50.046 INFO  [AnyIO worker thread] monitor.service - Event received: PRESS-02 -> ALARM (Spindle overload)
+2026-12-07 14:28:50.049 INFO  [AnyIO worker thread] monitor.service - Status updated: PRESS-02 RUNNING -> ALARM
+2026-12-07 14:28:50.049 INFO  [AnyIO worker thread] monitor.gateway - Sending notification: [ALARM] Hydraulic Press 2 (PRESS-02)
+2026-12-07 14:28:50.095 INFO  [AnyIO worker thread] monitor.service - Event received: PRESS-02 -> RUNNING (Auto reset)
+2026-12-07 14:28:50.147 INFO  [AnyIO worker thread] monitor.service - Event received: PRESS-02 -> ALARM (Motor overheat)
+2026-12-07 14:28:50.197 INFO  [AnyIO worker thread] monitor.service - Event received: PRESS-02 -> RUNNING (Auto reset)
+2026-12-07 14:28:52.553 INFO  [AnyIO worker thread] httpx - HTTP Request: POST http://gateway:8081/notifications "HTTP/1.1 200 OK"
+2026-12-07 14:28:52.553 INFO  [AnyIO worker thread] monitor.gateway - Notification accepted by gateway: id=N-00001
+2026-12-07 14:28:52.557 INFO  [AnyIO worker thread] monitor.service - Event processed: PRESS-02
+INFO:     172.21.0.5:59438 - "POST /equipment/PRESS-02/events HTTP/1.1" 200 OK
+2026-12-07 14:28:52.560 INFO  [AnyIO worker thread] monitor.service - Status updated: PRESS-02 ALARM -> RUNNING
+2026-12-07 14:28:52.560 INFO  [AnyIO worker thread] monitor.gateway - Sending notification: [RECOVERED] Hydraulic Press 2 (PRESS-02)
+2026-12-07 14:28:55.062 INFO  [AnyIO worker thread] httpx - HTTP Request: POST http://gateway:8081/notifications "HTTP/1.1 200 OK"
+2026-12-07 14:28:55.062 INFO  [AnyIO worker thread] monitor.gateway - Notification accepted by gateway: id=N-00002
+2026-12-07 14:28:55.065 INFO  [AnyIO worker thread] monitor.service - Event processed: PRESS-02
+INFO:     172.21.0.5:59450 - "POST /equipment/PRESS-02/events HTTP/1.1" 200 OK
+2026-12-07 14:28:55.069 INFO  [AnyIO worker thread] monitor.service - Status updated: PRESS-02 RUNNING -> ALARM
+2026-12-07 14:28:55.069 INFO  [AnyIO worker thread] monitor.gateway - Sending notification: [ALARM] Hydraulic Press 2 (PRESS-02)
+2026-12-07 14:28:57.571 INFO  [AnyIO worker thread] httpx - HTTP Request: POST http://gateway:8081/notifications "HTTP/1.1 200 OK"
+2026-12-07 14:28:57.572 INFO  [AnyIO worker thread] monitor.gateway - Notification accepted by gateway: id=N-00003
+2026-12-07 14:28:57.574 INFO  [AnyIO worker thread] monitor.service - Event processed: PRESS-02
+INFO:     172.21.0.5:59464 - "POST /equipment/PRESS-02/events HTTP/1.1" 200 OK
+2026-12-07 14:28:57.576 INFO  [AnyIO worker thread] monitor.service - Status updated: PRESS-02 ALARM -> RUNNING
+2026-12-07 14:28:57.576 INFO  [AnyIO worker thread] monitor.gateway - Sending notification: [RECOVERED] Hydraulic Press 2 (PRESS-02)
+2026-12-07 14:29:00.078 INFO  [AnyIO worker thread] httpx - HTTP Request: POST http://gateway:8081/notifications "HTTP/1.1 200 OK"
+2026-12-07 14:29:00.078 INFO  [AnyIO worker thread] monitor.gateway - Notification accepted by gateway: id=N-00004
+2026-12-07 14:29:00.080 INFO  [AnyIO worker thread] monitor.service - Event processed: PRESS-02
+INFO:     172.21.0.5:59466 - "POST /equipment/PRESS-02/events HTTP/1.1" 200 OK
+2026-12-07 14:29:03.093 INFO  [AnyIO worker thread] monitor.service - Event received: CNC-02 -> ALARM (Spindle overload)
+2026-12-07 14:29:03.096 INFO  [AnyIO worker thread] monitor.service - Status updated: CNC-02 RUNNING -> ALARM
+2026-12-07 14:29:03.096 INFO  [AnyIO worker thread] monitor.gateway - Sending notification: [ALARM] CNC Machining Center 2 (CNC-02)
+2026-12-07 14:29:06.102 ERROR [AnyIO worker thread] monitor.api - Notification gateway error: ReadTimeout('timed out')
+INFO:     172.21.0.5:60940 - "POST /equipment/CNC-02/events HTTP/1.1" 502 Bad Gateway
+2026-12-07 14:29:09.134 INFO  [AnyIO worker thread] monitor.service - Event received: CNC-02 -> ALARM (Spindle overload)
+2026-12-07 14:29:09.137 INFO  [AnyIO worker thread] monitor.service - Status updated: CNC-02 RUNNING -> ALARM
+2026-12-07 14:29:09.137 INFO  [AnyIO worker thread] monitor.gateway - Sending notification: [ALARM] CNC Machining Center 2 (CNC-02)
+2026-12-07 14:29:09.341 INFO  [AnyIO worker thread] httpx - HTTP Request: POST http://gateway:8081/notifications "HTTP/1.1 200 OK"
+2026-12-07 14:29:09.341 INFO  [AnyIO worker thread] monitor.gateway - Notification accepted by gateway: id=N-00006
+2026-12-07 14:29:09.343 INFO  [AnyIO worker thread] monitor.service - Event processed: CNC-02
+INFO:     172.21.0.5:51434 - "POST /equipment/CNC-02/events HTTP/1.1" 200 OK
